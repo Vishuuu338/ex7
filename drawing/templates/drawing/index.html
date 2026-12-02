@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Canvas Drawing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            margin: 0;
+        }
+        h2 {
+            margin-bottom: 15px;
+            color: #333333;
+        }
+        .controls {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        select, button {
+            padding: 8px 12px;
+            font-size: 15px;
+            border-radius: 4px;
+            border: 1px solid #cccccc;
+        }
+        button {
+            background-color: #e74c3c;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #c0392b;
+        }
+        canvas {
+            background-color: #ffffff;
+            border: 2px solid #333333;
+            border-radius: 6px;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body>
+    <h2>Canvas Shape Drawer</h2>
+
+    <div class="controls">
+        <label for="shape">Shape:</label>
+        <select id="shape">
+            <option value="line">Line</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="circle">Circle</option>
+        </select>
+        <button onclick="clearCanvas()">Clear</button>
+    </div>
+
+    <canvas id="canvas" width="600" height="400"></canvas>
+
+    <script>
+        var canvas = document.getElementById("canvas");
+        var ctx = canvas.getContext("2d");
+        var startX = 0;
+        var startY = 0;
+
+        canvas.addEventListener("mousedown", function (e) {
+            startX = e.offsetX;
+            startY = e.offsetY;
+        });
+
+        canvas.addEventListener("mouseup", function (e) {
+            var endX = e.offsetX;
+            var endY = e.offsetY;
+            var shape = document.getElementById("shape").value;
+
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#2c3e50";
+
+            if (shape === "line") {
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+            } else if (shape === "rectangle") {
+                ctx.strokeRect(startX, startY, endX - startX, endY - startY);
+            } else if (shape === "circle") {
+                var radius = Math.hypot(endX - startX, endY - startY);
+                ctx.beginPath();
+                ctx.arc(startX, startY, radius, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+        });
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+</body>
+</html>
